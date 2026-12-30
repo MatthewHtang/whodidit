@@ -1,0 +1,249 @@
+/* One stylesheet for the whole public site: the landing page, the two legal pages and the
+   email-confirmed page.
+
+   Light only, on purpose. The first version followed the visitor's system setting, which meant the
+   site looked like two different sites depending on who opened it. There is no dark variant here,
+   and each page declares `color-scheme: light` so form controls and scrollbars agree.
+
+   Colour: white and a warm off-white lifted from the app icon's background, near-black text, and
+   ONE accent - the cobalt of the box in the icon. Measured contrast (WCAG AA needs 4.5:1 for text):
+     --ink    #1D1D1F  16.8:1 on white, 15.9:1 on --alt
+     --subtle #5F6368   6.1:1 on white,  5.7:1 on --alt
+     --accent #4C63A4   5.8:1 on white,  5.5:1 on --alt
+   Re-measure before changing any of them. */
+:root {
+  --ink: #1D1D1F;
+  --subtle: #5F6368;
+  --bg: #FFFFFF;
+  --alt: #FBF8F3;
+  --card: #FFFFFF;
+  --rule: #ECE7DE;
+  --accent: #4C63A4;
+  --accent-tint: rgba(76, 99, 164, 0.08);
+
+  --wrap: 1120px;
+  --gutter: 24px;
+  --radius: 24px;
+  --radius-lg: 28px;
+  --shadow: 0 1px 2px rgba(29, 29, 31, 0.04), 0 8px 24px rgba(29, 29, 31, 0.06);
+  --shadow-lg: 0 2px 4px rgba(29, 29, 31, 0.05), 0 20px 48px rgba(29, 29, 31, 0.12);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-padding-top: 80px; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.65 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Helvetica, Arial, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; }
+
+h1, h2, h3 { letter-spacing: -0.02em; line-height: 1.15; text-wrap: balance; }
+
+a { color: var(--accent); text-underline-offset: 3px; }
+a:hover { text-decoration-thickness: 2px; }
+a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+
+.wrap { max-width: calc(var(--wrap) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
+
+/* ── Top nav (every page) ─────────────────────────────────────────────────── */
+
+.nav {
+  position: sticky; top: 0; z-index: 10;
+  background: rgba(255, 255, 255, 0.82);
+  -webkit-backdrop-filter: saturate(180%) blur(18px);
+  backdrop-filter: saturate(180%) blur(18px);
+  box-shadow: 0 1px 0 rgba(29, 29, 31, 0.06);
+}
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; min-height: 64px; }
+
+.brand {
+  display: inline-flex; align-items: center; gap: 10px;
+  color: var(--ink); text-decoration: none;
+  font-size: 19px; font-weight: 700; letter-spacing: -0.02em;
+}
+.brand img { width: 36px; height: 36px; border-radius: 9px; display: block; box-shadow: var(--shadow); }
+.brand:hover { text-decoration: none; opacity: 0.8; }
+
+/* Apple's official badge, used unmodified per the App Store Marketing Guidelines: the black
+   artwork, never recoloured, angled, animated or reproportioned - which is also why it has no
+   hover effect. 40px is Apple's onscreen minimum (the nav uses exactly that); the hero uses 54px.
+   The margin is the required clear space, a quarter of the badge height.
+   `aspect-ratio` matches the artwork's intrinsic 119.66407×40 so nothing reflows as it loads. */
+.appstore { display: inline-block; line-height: 0; }
+.appstore img { height: 54px; width: auto; aspect-ratio: 119.66407 / 40; display: block; }
+.nav .appstore img { height: 40px; }
+
+/* ── Legal pages and the email-confirmed page ─────────────────────────────────
+   A plain reading column. App Review and Google's OAuth reviewers open these, usually on a phone,
+   and a policy nobody can read on a phone is a policy that gets flagged. */
+
+main { max-width: 760px; margin: 0 auto; padding: 56px var(--gutter) 88px; }
+
+h1 { font-size: 40px; margin: 0 0 8px; letter-spacing: -0.03em; }
+h2 { font-size: 23px; margin: 44px 0 10px; }
+h3 { font-size: 18px; margin: 26px 0 6px; }
+
+.updated { color: var(--subtle); font-size: 15px; margin: 0 0 32px; }
+
+ul { padding-left: 22px; }
+li { margin-bottom: 8px; }
+
+hr { border: 0; border-top: 1px solid var(--rule); margin: 40px 0; }
+
+table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 16px; display: block; overflow-x: auto; }
+th, td { text-align: left; padding: 12px 14px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-weight: 600; }
+
+.nb {
+  background: var(--accent-tint);
+  padding: 18px 22px;
+  border-radius: 16px;
+  margin: 22px 0;
+}
+
+.quiet { color: var(--subtle); font-size: 15px; }
+
+/* ── Footer (every page) ──────────────────────────────────────────────────── */
+
+.foot { border-top: 1px solid var(--rule); color: var(--subtle); font-size: 15px; }
+.foot .wrap {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+  gap: 12px 24px; padding-top: 28px; padding-bottom: 36px;
+}
+.foot .brand { font-size: 16px; }
+.foot .brand img { width: 28px; height: 28px; border-radius: 7px; }
+.foot nav { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+.foot nav a { color: var(--subtle); text-decoration: none; }
+.foot nav a:hover { color: var(--ink); text-decoration: underline; }
+
+/* ── Landing page ─────────────────────────────────────────────────────────────
+   Full-width bands that alternate white and off-white, each holding a centred 1120px shell.
+   Two columns on a desktop, one on a phone. */
+
+main.home { max-width: none; padding: 0; }
+
+.band { padding: clamp(56px, 8vw, 104px) 0; }
+.band.alt { background: var(--alt); }
+
+.home h2 { font-size: clamp(30px, 3.6vw, 44px); margin: 0 0 16px; letter-spacing: -0.03em; }
+.home h3 { font-size: 22px; margin: 0 0 12px; }
+.home p { margin: 0 0 16px; }
+.home p:last-child { margin-bottom: 0; }
+
+.eyebrow { color: var(--accent); font-size: 15px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin: 0 0 10px; }
+.band-title { text-align: center; margin-bottom: 0; }
+
+/* The marketing panels. They carry their own lime and black backgrounds, so on this page they sit
+   as rounded cards. `width`/`height` attributes on each <img> match the files' real 720×1557, so
+   the layout reserves the space before a lazy image arrives and nothing jumps under the reader. */
+.panel { width: min(100%, 360px); height: auto; display: block; border-radius: var(--radius-lg); box-shadow: var(--shadow-lg); }
+
+figure { margin: 0; width: min(100%, 360px); }
+figure .panel { width: 100%; }
+figcaption { color: var(--subtle); font-size: 15px; margin-top: 16px; max-width: 360px; }
+figcaption strong { color: var(--ink); display: block; font-size: 16px; }
+
+/* Hero: words left, phone right. */
+.hero { padding: clamp(40px, 6vw, 80px) 0 clamp(56px, 7vw, 96px); }
+.hero .wrap { display: grid; grid-template-columns: 1.25fr 0.75fr; align-items: center; gap: clamp(32px, 6vw, 88px); }
+.hero .mark { width: 84px; height: 84px; border-radius: 20px; display: block; margin-bottom: 28px; box-shadow: var(--shadow); }
+/* Two sentences, each its own block, so each is balanced on its own. With a <br> between them the
+   browser balances the heading as a whole and the second sentence is left with a one-word last line. */
+.hero h1 { font-size: clamp(36px, 4.4vw, 58px); line-height: 1.06; margin: 0 0 20px; }
+.hero h1 span { display: block; text-wrap: balance; }
+.hero .lede { font-size: clamp(18px, 1.6vw, 21px); color: var(--subtle); max-width: 30em; margin: 0; }
+.hero .appstore { margin: 32px 14px 14px 0; }
+.hero figure { justify-self: center; }
+
+/* Feature rows. The image comes first in the markup and sits on the left; `.flip` moves it to the
+   right, and rows alternate. On a phone every row is image-then-text regardless. */
+.feature { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(32px, 6vw, 96px); }
+.feature + .feature { margin-top: clamp(56px, 6vw, 88px); }
+.band-title + .feature { margin-top: clamp(40px, 5vw, 72px); }
+.band-title + .cards { margin-top: 40px; }
+.feature .media { display: flex; justify-content: center; }
+.feature.flip .media { order: 2; }
+.feature .text { max-width: 30em; }
+.feature .text p { font-size: 18px; }
+.feature .text .statement { font-size: clamp(28px, 3.4vw, 44px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.12; color: var(--ink); margin: 0; text-wrap: balance; }
+.feature .text .statement + .eyebrow { margin-top: 36px; }
+
+/* Panels 7 and 8 were drawn as one continuous strip - the phone runs off the edge of one and onto
+   the next - so they are shown joined, as one wide card, with the text beside them. */
+.feature.short .panel { width: min(100%, 320px); }
+.feature.pair { grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr); }
+.duo { display: flex; width: min(100%, 720px); border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--shadow-lg); }
+.duo img { width: 50%; height: auto; display: block; }
+
+/* Text cards. */
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.card { background: var(--card); border-radius: var(--radius); padding: clamp(28px, 3.4vw, 44px); box-shadow: var(--shadow); }
+.card.flat { background: var(--alt); box-shadow: none; }
+.card h2 { font-size: clamp(24px, 2.4vw, 30px); }
+
+.tick { list-style: none; padding-left: 0; margin: 0; }
+.tick li { padding-left: 28px; position: relative; }
+.tick li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+
+.price { font-size: 15px; color: var(--subtle); margin-top: 20px !important; }
+.price b { color: var(--ink); font-size: 18px; }
+.cards + .quiet { text-align: center; margin-top: 28px; }
+
+/* Closing band: the last panel beside the icon, the name and the badge. */
+.closing .wrap { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: clamp(32px, 6vw, 96px); }
+.closing .media { display: flex; justify-content: center; }
+.closing .panel { width: min(100%, 300px); }
+.closing .mark { width: 96px; height: 96px; border-radius: 22px; display: block; margin-bottom: 20px; box-shadow: var(--shadow); }
+.closing .name { font-size: clamp(30px, 3.6vw, 44px); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; margin: 0 0 24px; }
+
+/* Support and the note from the developer. */
+.support { text-align: center; max-width: 36em; margin: 0 auto; }
+
+.me { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: clamp(28px, 4vw, 56px); max-width: 860px; margin: clamp(48px, 6vw, 80px) auto 0; }
+.me .who { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+/* Fixed square with `object-fit: cover`, so the circle crops predictably whatever shape the source
+   photo is. */
+.me img { width: 128px; height: 128px; border-radius: 50%; object-fit: cover; display: block; box-shadow: var(--shadow); }
+.me p { margin: 0; font-size: 18px; }
+
+/* "Connect with me on LinkedIn". The glyph is LinkedIn's own mark in its own blue (#0A66C2,
+   5.7:1 on white); the label is ordinary ink, so the page still has one accent. */
+.linkedin {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 9px 16px 9px 12px; border-radius: 999px;
+  background: var(--card); color: var(--ink); box-shadow: var(--shadow), 0 0 0 1px var(--rule);
+  font-size: 15px; font-weight: 600; text-decoration: none; white-space: nowrap;
+  transition: box-shadow 0.15s ease;
+}
+.linkedin svg { width: 18px; height: 18px; fill: #0A66C2; flex: none; }
+.linkedin:hover { box-shadow: var(--shadow-lg), 0 0 0 1px var(--rule); text-decoration: none; }
+
+/* ── Phones and narrow windows: one column ────────────────────────────────── */
+
+@media (max-width: 820px) {
+  .hero .wrap, .feature, .feature.pair, .cards, .closing .wrap { grid-template-columns: 1fr; }
+  .hero .wrap { gap: 44px; }
+  .hero figure { justify-self: center; }
+  .feature { gap: 28px; }
+  .feature.flip .media { order: 0; }
+  .feature .text { justify-self: center; max-width: 34em; width: 100%; }
+  .closing .wrap { gap: 36px; text-align: center; }
+  .closing .mark { margin-left: auto; margin-right: auto; }
+  .closing .appstore { margin: 0; }
+  .me { grid-template-columns: 1fr; text-align: center; }
+}
+
+@media (max-width: 560px) {
+  :root { --gutter: 20px; }
+  main { padding-top: 40px; }
+  h1 { font-size: 32px; }
+  .hero .mark { width: 72px; height: 72px; border-radius: 17px; margin-bottom: 22px; }
+  .foot .wrap { flex-direction: column; align-items: flex-start; }
+}

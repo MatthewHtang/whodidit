@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>WhoDidIt — see who actually does the work</title>
+<meta name="description" content="A household chore tracker for iPhone. Log a chore in two taps and see the whole family's week at a glance. No assigning, no scoring, no nagging.">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+
+<!-- Open Graph, so a link shared in a family group chat unfurls into something
+     recognisable rather than a bare URL. Absolute URLs are required here —
+     relative ones don't resolve for the scrapers. Set at publish time. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="WhoDidIt — see who actually does the work">
+<meta property="og:description" content="Families argue about who does more housework. This replaces memory with a record.">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="icon.png" alt="" width="36" height="36">WhoDidIt</a>
+    <a class="appstore" href="https://apps.apple.com/us/app/whodidit-family-chore-tracker/id6799124199">
+      <img src="badge-appstore-black.svg" alt="Download WhoDidIt on the App Store">
+    </a>
+  </div>
+</header>
+
+<main class="home">
+
+<!-- The ten images are the App Store marketing panels, in the numbering they were supplied with.
+     Each is 720×1557 (2x the ~360px it is shown at). Only the hero image loads eagerly; the rest
+     are `loading="lazy"`, because together they are about 1.1MB and all sit below the fold. -->
+
+<section class="hero band alt">
+  <div class="wrap">
+    <div>
+      <img class="mark" src="icon.png" alt="WhoDidIt app icon" width="84" height="84">
+      <h1><span>Everyone thinks they do the most.</span> <span>Now you can just look.</span></h1>
+      <p class="lede">WhoDidIt is a household chore tracker for iPhone. Log a chore in two taps,
+      and the app draws the whole family's week — one square per person, per day.</p>
+      <a class="appstore" href="https://apps.apple.com/us/app/whodidit-family-chore-tracker/id6799124199">
+        <img src="badge-appstore-black.svg" alt="Download WhoDidIt on the App Store">
+      </a>
+    </div>
+    <figure>
+      <img class="panel" src="panel-1-hero.jpg" width="720" height="1557" fetchpriority="high"
+           alt="The WhoDidIt welcome screen on an iPhone: this week's chores as rows of coloured squares for Mom, Alex, Dad and Kai, above Continue with Google and Continue with Apple buttons. Headline: see who actually does the work.">
+      <figcaption><strong>Start</strong>Apple or Google. No password to invent.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="feature">
+      <div class="media">
+        <figure>
+          <img class="panel" src="panel-5-compare.jpg" width="720" height="1557" loading="lazy"
+               alt="The Compare screen: this week ranked, with Maya on 95 minutes, Daniel on 60, Sofia on 40 and Leo on 25, each with a row of seven day squares. Headline: Settles the argument.">
+          <figcaption><strong>Compare</strong>This week, ranked. The one people screenshot.</figcaption>
+        </figure>
+      </div>
+      <div class="text">
+        <h2>The argument nobody can win</h2>
+        <p>Families argue about who does more housework, and everyone genuinely believes they do the most.
+        That isn't dishonesty — it's memory. You remember your own effort vividly and everyone else's
+        dimly, and so does everyone you live with.</p>
+        <p>That argument is unwinnable by memory. WhoDidIt replaces memory with a record: what was done,
+        by whom, for how long, with a photo if you want one.</p>
+        <div class="nb">
+          <strong>It does not take sides.</strong> No assigning chores to people. No approval queues, no
+          verification, no disputes. No points, badges or streaks. It records what happened and shows it —
+          what your family does with that is your family's business.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap">
+    <h2 class="band-title">What it looks like</h2>
+
+    <div class="feature flip short">
+      <div class="media">
+        <img class="panel" src="panel-3-home.jpg" width="720" height="1557" loading="lazy"
+             alt="The Home screen: a card saying Maya is out front with 220 minutes across 9 logs this week, and a top three of Daniel, Maya and Sofia. Headline: Your week, at a glance.">
+      </div>
+      <div class="text">
+        <p class="eyebrow">Home</p>
+        <p class="statement">Who's out front this week, at a glance.</p>
+      </div>
+    </div>
+
+    <div class="feature short">
+      <div class="media">
+        <img class="panel" src="panel-2-categories.jpg" width="720" height="1557" loading="lazy"
+             alt="This week's minutes by category on an iPhone: Cleaning 45, Laundry 40, Pet care 35, Tidying 25, Cooking 25, Bathroom 25, Dishes 15 and Trash 10. Caption: Where the time actually goes.">
+      </div>
+      <div class="text">
+        <p class="eyebrow">Categories</p>
+        <p class="statement">Where the week's minutes actually went.</p>
+      </div>
+    </div>
+
+    <div class="feature flip short">
+      <div class="media">
+        <img class="panel" src="panel-4-grid.jpg" width="720" height="1557" loading="lazy"
+             alt="The Grid screen: a card each for Sofia, Leo and Daniel, every card holding twelve weeks of daily squares in that person's colour. Headline: Twelve weeks of proof.">
+      </div>
+      <div class="text">
+        <p class="eyebrow">Grid</p>
+        <p class="statement">Three months per person. Bolder means more.</p>
+      </div>
+    </div>
+
+    <div class="feature short">
+      <div class="media">
+        <img class="panel" src="panel-9-feed.jpg" width="720" height="1557" loading="lazy"
+             alt="The Feed screen: yesterday's chores in order, among them vacuuming the living room, tidying the playroom and scrubbing the tub, each with its minutes and emoji reactions. Headline: What actually happened.">
+      </div>
+      <div class="text">
+        <p class="eyebrow">Feed</p>
+        <p class="statement">Every log, with a thank-you attached.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="feature flip">
+      <div class="media">
+        <img class="panel" src="panel-6-board.jpg" width="720" height="1557" loading="lazy"
+             alt="The bulletin board: a pinned green note from Daniel saying a steak is out to thaw for tonight, with a photo of it, reactions and two replies. Headline: Notes that never nag.">
+      </div>
+      <div class="text">
+        <h2>A bulletin board that stays quiet</h2>
+        <p>Someone leaves ground beef in the sink to defrost. In a group chat, asking whose it is
+        interrupts four people. On the board, they left a note when they put it there — and you just
+        look.</p>
+        <p>Notes retire themselves after a week, because defrosting beef isn't news by Thursday. There's
+        one optional urgent toggle that does send a real notification, and because it's used rarely, it
+        still means something.</p>
+      </div>
+    </div>
+
+    <div class="feature pair">
+      <div class="media">
+        <div class="duo">
+          <img src="panel-7-replies.jpg" width="720" height="1557" loading="lazy"
+               alt="Board notes on two phones: Maya's note that meal prep is done, with a photo of the fridge and replies beneath it, and Leo's note that the household is out of eggs. Headline: Ask without interrupting anyone.">
+          <img src="panel-8-answers.jpg" width="720" height="1557" loading="lazy"
+               alt="A coral board note about tonight's dishes, with a photo of a stack of plates and replies from two members underneath. Headline: The answer lives with the question.">
+        </div>
+      </div>
+      <div class="text">
+        <p class="eyebrow">Replies</p>
+        <p class="statement">Answer on the note, not in the group chat.</p>
+        <p class="eyebrow">Heads-up</p>
+        <p class="statement">Out of eggs. Now everybody knows.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band alt">
+  <div class="wrap cards">
+    <div class="card">
+      <h2>Younger kids</h2>
+      <p>An adult can add a managed profile for a child too young for a phone. They appear in the grid
+      like everyone else, and the app stores nothing about them but a name, a colour and an emoji — no
+      email, no birthday, no account.</p>
+    </div>
+    <div class="card">
+      <h2>Your family's data stays your family's</h2>
+      <p>Your household's records are visible to your household and to nobody else. No ads, no
+      analytics, no tracking, nothing sold to anyone.</p>
+      <p>Photos are deleted automatically after twelve months on every plan, including the one-time
+      purchase. That's deliberate: a photo's job is proof at the moment of a disagreement, not an
+      archive of your kitchen.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <h2 class="band-title">What it costs</h2>
+    <div class="cards">
+      <div class="card flat">
+        <h3>Free</h3>
+        <ul class="tick">
+          <li>Unlimited members</li>
+          <li>Unlimited chore logging</li>
+          <li>The full bulletin board</li>
+          <li>30 days of grid history</li>
+          <li>3 photos per week</li>
+        </ul>
+      </div>
+      <div class="card flat">
+        <h3>WhoDidIt Pro</h3>
+        <ul class="tick">
+          <li>Three months of grid history</li>
+          <li>Unlimited photos</li>
+          <li>Home screen widgets</li>
+          <li>CSV export</li>
+        </ul>
+        <p class="price"><b>$2.99</b> monthly · <b>$19.99</b> yearly · <b>$59.99</b> once</p>
+      </div>
+    </div>
+    <p class="quiet">One person buys it and the whole household unlocks. Only the buyer is charged.</p>
+  </div>
+</section>
+
+<section class="band alt closing">
+  <div class="wrap">
+    <div class="media">
+      <img class="panel" src="panel-10-closing.jpg" width="720" height="1557" loading="lazy"
+           alt="The WhoDidIt icon, a blue box of household odds and ends, between the words Who did it? and Now you know.">
+    </div>
+    <div>
+      <img class="mark" src="icon.png" alt="" width="96" height="96" loading="lazy">
+      <p class="name">WhoDidIt</p>
+      <a class="appstore" href="https://apps.apple.com/us/app/whodidit-family-chore-tracker/id6799124199">
+        <img src="badge-appstore-black.svg" alt="Download WhoDidIt on the App Store">
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="support">
+      <h2>Support</h2>
+      <p>Questions, bugs, or a request to delete your data:
+      <a href="mailto:whodidit.app@gmail.com">whodidit.app@gmail.com</a></p>
+      <p class="quiet">Account deletion is also built into the app, under Settings — it removes your
+      account and your data, no email required.</p>
+    </div>
+
+    <div class="me">
+      <div class="who">
+        <img src="matthew.jpg" alt="Matthew, the developer of WhoDidIt" width="128" height="128" loading="lazy">
+        <a class="linkedin" href="https://www.linkedin.com/in/matthew-htang/" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 0 1-2.063-2.065 2.064 2.064 0 1 1 2.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+          Connect with me on LinkedIn
+        </a>
+      </div>
+      <p>Hi, I'm Matthew — a broke computer science student still in college, just trying to solve my own
+      problem here. Hope it solves yours too!</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="brand" href="index.html"><img src="icon.png" alt="" width="28" height="28" loading="lazy">WhoDidIt</a>
+    <nav aria-label="Footer">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Service</a>
+      <a href="mailto:whodidit.app@gmail.com">Contact</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>

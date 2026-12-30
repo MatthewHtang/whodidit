@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>WhoDidIt — Email confirmed</title>
+<link rel="stylesheet" href="style.css">
+<!-- Supabase's /auth/v1/verify link confirms the address and then redirects here (this page is
+     the project's site_url). It exists so that redirect lands somewhere that says what just
+     happened, instead of the localhost dead end the default config pointed at. No JS, no deep
+     link: the app's whodidit:// callback expects OAuth tokens and shouldn't get a bare open. -->
+<style>
+  .confirm { text-align: center; padding-top: 8px; }
+  .confirm .tick {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 72px; height: 72px; border-radius: 50%;
+    background: var(--accent); color: #FFFFFF;
+    font-size: 40px; font-weight: 700; line-height: 1;
+    margin-bottom: 18px;
+  }
+  .confirm h1 { margin: 0 0 10px; }
+  .confirm p { color: var(--subtle); margin: 0 auto; max-width: 34ch; }
+</style>
+</head>
+<body>
+<main>
+<div class="confirm">
+  <div class="tick">✓</div>
+  <h1>Email confirmed</h1>
+  <p>You're all set — return to the WhoDidIt app and sign in.</p>
+</div>
+</main>
+</body>
+</html>
